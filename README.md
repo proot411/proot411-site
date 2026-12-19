@@ -52,25 +52,42 @@ screenshots; without this they would be cropped to slivers.
 
 ## Deploying
 
-The base path is read from `VITE_BASE_PATH` at build time.
+The site deploys to **Cloudflare Workers** as an assets-only Worker — there is no server
+code. `wrangler.jsonc` is the source of truth:
+
+```jsonc
+{
+  "name": "proot411-site",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
+```
+
+`not_found_handling: "single-page-application"` makes any path with no matching file serve
+`index.html` with a `200`, so deep links such as `/openwatch` survive a hard refresh. The app
+then renders its own in-app "No such page" screen for genuinely missing routes — no platform
+error page is shipped. There is deliberately no `_redirects` file: a `/*` catch-all there would
+rewrite asset requests too, since Cloudflare applies those rules even when a file matches.
+
+To deploy from your machine:
 
 ```bash
-# root-served site (Cloudflare Pages default)
 npm run build
+npx wrangler deploy
+```
 
-# sub-path deployment
+For a sub-path deployment rather than the root, set `VITE_BASE_PATH` when building:
+
+```bash
 VITE_BASE_PATH=/some-prefix/ npm run build
 ```
 
-Point Cloudflare Pages at this repository with build command `npm run build` and output
-directory `dist`. No environment variables are needed for a root-served site.
+`.github/workflows/deploy.yml` is a leftover GitHub Pages pipeline and is not used by the
+Cloudflare deployment; it can be deleted.
 
-`public/_redirects` rewrites every path to `index.html` with a `200`, so deep links such as
-`/openwatch` survive a hard refresh. The app renders its own in-app "No such page" screen for
-genuinely missing routes — no platform error page is shipped.
-
-`.github/workflows/deploy.yml` is kept as an optional GitHub Pages pipeline; it is not used
-by the Cloudflare deployment and can be deleted if you only ever deploy to Cloudflare.
 
 
 ## Design notes

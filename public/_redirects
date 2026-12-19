@@ -1,4 +1,0 @@
-# Cloudflare Pages SPA rewrite — react-router owns every path, so unknown URLs
-# must serve the app instead of a platform 404. The app renders its own
-# in-app "No such page" screen for genuinely missing routes.
-/*    /index.html   200

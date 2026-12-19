@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "proot411-site",
+  // Assets-only Worker: no `main` entry point, no server code. Every request is
+  // served from ./dist, which `npm run build` produces.
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    // Deep links such as /openwatch must return index.html with a 200 so
+    // react-router can render them. The app shows its own in-app "No such page"
+    // screen for genuinely missing routes, so no platform 404 page is shipped.
+    "not_found_handling": "single-page-application"
+  }
+}
