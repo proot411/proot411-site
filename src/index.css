@@ -1,0 +1,253 @@
+@import "geist/css/sans.css";
+@import "geist/css/mono.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Monochrome identity. Zero chromatic accent anywhere in the UI —
+  hierarchy comes from weight, tracking and spacing only.
+
+  The commit graph is the single sanctioned exception and is driven
+  entirely by --graph-hue / --graph-sat below. Set --graph-sat to 0%
+  for a fully monochrome graph; nothing else needs to change.
+*/
+:root {
+  --bg: 0 0% 3.5%;
+  --surface: 0 0% 5.5%;
+  --raised: 0 0% 8%;
+  --line: 0 0% 13%;
+  --line-strong: 0 0% 21%;
+  --fg: 0 0% 93%;
+  --fg-2: 0 0% 64%;
+  --fg-3: 0 0% 42%;
+
+  --graph-hue: 142;
+  --graph-sat: 55%;
+  --g1: hsl(var(--graph-hue) var(--graph-sat) 74%);
+  --g2: hsl(var(--graph-hue) calc(var(--graph-sat) - 4%) 60%);
+  --g3: hsl(var(--graph-hue) calc(var(--graph-sat) - 8%) 47%);
+  --g4: hsl(var(--graph-hue) calc(var(--graph-sat) - 12%) 35%);
+  --g-other: hsl(0 0% 27%);
+}
+
+html {
+  background-color: hsl(var(--bg));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-bg text-fg font-sans;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: hsl(var(--fg));
+  color: hsl(var(--bg));
+}
+
+*:focus-visible {
+  outline: 1px solid hsl(var(--fg));
+  outline-offset: 2px;
+}
+
+/* Thin, structural scrollbars — matches the Linear/Vercel density. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--line-strong)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--line-strong));
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  /* ---------- Markdown rendering (README / AGENTS.md / docs) ---------- */
+  .md {
+    @apply text-[15px] text-fg-2;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+  .md > * + * {
+    @apply mt-5;
+  }
+  .md h1 {
+    @apply text-3xl font-semibold tracking-tightest text-fg leading-tight mt-14 mb-6;
+    scroll-margin-top: 5.5rem;
+  }
+  .md h2 {
+    @apply text-xl font-semibold tracking-tight text-fg leading-tight mt-12 mb-4 pb-3 border-b border-line;
+    scroll-margin-top: 5.5rem;
+  }
+  .md h3 {
+    @apply text-base font-semibold tracking-tight text-fg leading-tight mt-9 mb-3;
+    scroll-margin-top: 5.5rem;
+  }
+  .md h4 {
+    @apply text-sm font-semibold uppercase tracking-widest text-fg-3 mt-7 mb-2;
+    scroll-margin-top: 5.5rem;
+  }
+  .md h5,
+  .md h6 {
+    @apply text-sm font-semibold text-fg mt-6 mb-2;
+    scroll-margin-top: 5.5rem;
+  }
+  .md p {
+    @apply my-4;
+  }
+  .md strong {
+    @apply font-semibold text-fg;
+  }
+  .md a {
+    @apply text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg;
+  }
+  .md ul,
+  .md ol {
+    @apply my-4 pl-6;
+  }
+  .md ul {
+    list-style: disc;
+  }
+  .md ol {
+    list-style: decimal;
+  }
+  .md li {
+    @apply my-1.5 pl-1;
+  }
+  .md li::marker {
+    color: hsl(var(--fg-3));
+  }
+  .md li > ul,
+  .md li > ol {
+    @apply my-1.5;
+  }
+  .md hr {
+    @apply my-10 border-line;
+  }
+  .md blockquote {
+    @apply my-6 border-l-2 border-line-strong pl-4 text-fg-2 italic;
+  }
+  .md code {
+    @apply font-mono text-[13px] bg-raised border border-line rounded px-1.5 py-0.5 text-fg;
+  }
+  .md pre {
+    @apply my-6 overflow-x-auto rounded-md border border-line bg-surface p-4;
+    line-height: 1.6;
+  }
+  .md pre code {
+    @apply bg-transparent border-0 p-0 text-[12.5px] text-fg-2;
+    white-space: pre;
+  }
+  .md table {
+    @apply my-6 w-full border-collapse text-sm;
+    display: block;
+    overflow-x: auto;
+  }  .md th {
+    @apply border-b border-line-strong bg-surface px-3 py-2.5 text-left font-medium text-fg align-bottom;
+  }
+  .md td {
+    @apply border-b border-line px-3 py-2.5 align-top text-fg-2;
+  }
+  .md img {
+    @apply my-6 rounded-md border border-line bg-raised;
+    /* width/height attributes reserve the box; this keeps the real pixel
+       size from ever overflowing the reading column. */
+    max-width: 100%;
+    height: auto;
+  }
+  .md figure {
+    @apply my-6;
+  }
+  .md figcaption {
+    @apply mt-2 text-xs text-fg-3;
+  }
+
+  /* Headings are anchor links for deep-linking, but they must not read as links. */
+  .md h1 a,
+  .md h2 a,
+  .md h3 a,
+  .md h4 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .md h1 a:hover,
+  .md h2 a:hover,
+  .md h3 a:hover,
+  .md h4 a:hover {
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--line-strong));
+    text-underline-offset: 6px;
+  }
+
+  /* Callouts — real structure for real notices, not emoji decoration. */
+  .callout {
+    @apply my-6 rounded-md border border-line bg-surface p-4;
+  }
+  .callout-title {
+    @apply mb-2 font-mono text-[11px] uppercase tracking-widest;
+  }
+  .callout-body > * + * {
+    @apply mt-3;
+  }
+  .callout-body p:first-child {
+    @apply mt-0;
+  }
+  .callout-body p:last-child {
+    @apply mb-0;
+  }
+  /* A README warning often opens with its own heading — reset it inside the box. */
+  .callout-body h1,
+  .callout-body h2,
+  .callout-body h3,
+  .callout-body h4,
+  .callout-body h5,
+  .callout-body h6 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .callout-body > *:first-child {
+    margin-top: 0;
+  }
+  .callout-warning {
+    border-color: hsl(var(--line-strong));
+    background: hsl(var(--raised));
+  }
+  .callout-warning .callout-title {
+    @apply text-fg;
+  }
+  .callout-provenance {
+    border-left: 2px solid hsl(var(--line-strong));
+  }
+  .callout-provenance .callout-title {
+    @apply text-fg-3;
+  }
+
+  /* ---------- Skeleton loader (Phase 4) ----------
+     Solid block with an opacity pulse — no gradient, no spinner. */
+  .skeleton {
+    @apply relative overflow-hidden rounded bg-raised animate-pulse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
