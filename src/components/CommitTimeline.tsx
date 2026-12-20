@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { LiveCommit } from "../lib/useLiveCommits";
 import { REPO_ORDER, graphTone, shortDate } from "../lib/data";
+import { useNow } from "../lib/clock";
 import { Tooltip } from "./Tooltip";
 import { Refresh } from "./icons";
 
@@ -43,14 +44,10 @@ export function CommitTimeline({
   onRefresh: () => void;
 }) {
   const [hover, setHover] = useState<number | null>(null);
-  const [now, setNow] = useState(() => Date.now());
+  // Bucketed by UTC day, so the clock only has to be re-read when the date
+  // changes — but "updated Ns ago" needs a finer tick to stay honest.
+  const now = useNow(15_000);
   const wrapRef = useRef<HTMLDivElement>(null);
-
-  // Tick so the "updated Ns ago" label and the live edge stay honest.
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 15_000);
-    return () => window.clearInterval(id);
-  }, []);
 
   const days = useMemo<Day[]>(() => {
     const dated = commits.filter((c) => c.date);

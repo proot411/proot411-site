@@ -1,8 +1,12 @@
 import type { LiveCommit } from "../lib/useLiveCommits";
 import { graphTone, relTime } from "../lib/data";
+import { useNow } from "../lib/clock";
 
 /** The live edge of the feed — the newest commits we know about, newest first. */
 export function LiveFeed({ commits, limit = 8 }: { commits: LiveCommit[]; limit?: number }) {
+  // Relative ages go stale while the tab sits open; re-read the clock each
+  // minute. The first render still uses the build time so hydration matches.
+  const now = useNow(60_000);
   const recent = commits.filter((c) => c.date).slice(0, limit);
 
   if (recent.length === 0) {
@@ -29,7 +33,7 @@ export function LiveFeed({ commits, limit = 8 }: { commits: LiveCommit[]; limit?
                 <span className="truncate">{c.repo}</span>
               </span>
               <time className="shrink-0 font-mono text-[10px] text-fg-3" dateTime={c.date || undefined}>
-                {relTime(c.date)}
+                {relTime(c.date, now)}
               </time>
             </div>
             <p className="mt-1 truncate text-[13px] leading-snug text-fg-2">{c.message}</p>

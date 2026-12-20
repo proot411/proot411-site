@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import avatarUrl from "../assets/avatar.webp";
 import { SiteHeader } from "../components/SiteHeader";
 import { CommitTimeline } from "../components/CommitTimeline";
@@ -30,10 +29,6 @@ function earliestCommit(): string | null {
 
 export function Home() {
   const { commits, status, updatedAt, refreshing, refresh } = useLiveCommits();
-
-  useEffect(() => {
-    document.title = "proot411";
-  }, []);
 
   const featured: Repo[] = FEATURED_ORDER.map((n) => repoMeta(n)).filter(
     (r): r is Repo => Boolean(r)

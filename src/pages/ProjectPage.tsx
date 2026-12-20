@@ -11,6 +11,7 @@ import { getAgents, getDocs, getReadme } from "../lib/content";
 import { coverFor } from "../lib/covers";
 import { imagesFor } from "../lib/images";
 import { data, shortDate, relTime, type Repo } from "../lib/data";
+import { useNow } from "../lib/clock";
 import { useLiveCommits } from "../lib/useLiveCommits";
 import { NotFound } from "./NotFound";
 
@@ -36,11 +37,10 @@ export function ProjectPage() {
     window.scrollTo(0, 0);
   }, [slug]);
 
-  useEffect(() => {
-    document.title = repo ? `${repo.name} · proot411` : "Not found · proot411";
-  }, [repo]);
-
   const { commits } = useLiveCommits();
+  // Corrected to real time once mounted; the first render uses the build time
+  // so it matches the prerendered HTML.
+  const now = useNow(0);
 
   const readme = repo ? getReadme(repo.name) : "";
   const agents = repo ? getAgents(repo.name) : null;
@@ -53,8 +53,10 @@ export function ProjectPage() {
   const commitCount = commits.filter((c) => c.repo === repo.name).length;
   const cover = coverFor(repo.name);
 
+  // A tab only exists when it has something to show — a README tab that
+  // dead-ends on "not available" is worse than no tab at all.
   const tabs: { id: TabId; label: string }[] = [
-    { id: "readme", label: "README" },
+    ...(readme ? [{ id: "readme" as TabId, label: "README" }] : []),
     ...(agents ? [{ id: "agents" as TabId, label: "AGENTS.md" }] : []),
     ...(docs.length ? [{ id: "research" as TabId, label: `Research · ${docs.length}` }] : []),
     ...(gallery.length ? [{ id: "gallery" as TabId, label: `Gallery · ${gallery.length}` }] : []),
@@ -65,6 +67,10 @@ export function ProjectPage() {
     tab === "readme" ? readme : tab === "agents" ? agents ?? "" : tab === "research" ? activeDoc?.source ?? "" : "";
 
   const headings = tab === "gallery" ? [] : extractHeadings(source);
+  const hasBody = tabs.length > 0;
+  // The TOC column only exists when the TOC does — otherwise the grid would
+  // reserve 210px of empty gutter on a page with no headings.
+  const showToc = tab !== "gallery" && headings.length > 0;
 
   return (
     <>
@@ -105,7 +111,7 @@ export function ProjectPage() {
                 ["license", repo.license || "none"],
                 ["stars", String(repo.stars)],
                 ["issues", String(repo.openIssues)],
-                ["pushed", relTime(repo.pushedAt)],
+                ["pushed", relTime(repo.pushedAt, now)],
                 ["created", shortDate(repo.createdAt)],
               ].map(([label, value]) => (
                 <li key={label} className="flex gap-1.5">
@@ -146,36 +152,56 @@ export function ProjectPage() {
                 imgClassName="object-cover object-top"
                 eager
               />
-            ) : (
+            ) : repo.name === "WinToRTSP" ? (
+              // WinToRTSP ships no screenshots at all, so its visual slot is
+              // filled by a diagram of the pipeline its README describes.
               <PipelineDiagram compact className="h-full" />
+            ) : (
+              // No screenshot and no diagram to fall back on — show the
+              // repo's own name rather than another project's artwork.
+              <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-3">
+                  {repo.language || "source"}
+                </span>
+                <span className="truncate font-mono text-sm text-fg-2">{repo.name}</span>
+              </div>
             )}
           </div>
         </header>
 
         {/* ---------- tabs ---------- */}
-        <div className="mt-8 flex flex-wrap gap-1 border-b border-line">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              aria-current={tab === t.id ? "page" : undefined}
-              className={`-mb-px border-b px-3.5 py-2.5 font-mono text-[12px] tracking-wide transition-colors ${
-                tab === t.id
-                  ? "border-fg text-fg"
-                  : "border-transparent text-fg-3 hover:text-fg-2"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        {hasBody && (
+          <div className="mt-8 flex flex-wrap gap-1 border-b border-line">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                aria-current={tab === t.id ? "page" : undefined}
+                className={`-mb-px border-b px-3.5 py-2.5 font-mono text-[12px] tracking-wide transition-colors ${
+                  tab === t.id
+                    ? "border-fg text-fg"
+                    : "border-transparent text-fg-3 hover:text-fg-2"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* ---------- content ---------- */}
-        <div className="grid gap-10 pb-24 pt-8 lg:grid-cols-[210px_minmax(0,1fr)]">
-          {tab !== "gallery" && <Toc headings={headings} storageKey={`${repo.name}-${tab}`} />}
+        <div
+          className={`grid gap-10 pb-24 pt-8 ${
+            showToc ? "lg:grid-cols-[210px_minmax(0,1fr)]" : ""
+          }`}
+        >
+          {showToc && <Toc headings={headings} storageKey={`${repo.name}-${tab}`} />}
 
-          <div className={tab === "gallery" ? "min-w-0 lg:col-span-2" : "min-w-0"}>
+          {/* No col-span: when the TOC column exists this is the second grid
+              item and lands in it naturally; when it doesn't, spanning would
+              create a phantom implicit column. */}
+          <div className="min-w-0">
             {tab === "gallery" && <Gallery repo={repo.name} alts={alts} />}
 
             {tab === "research" && (
@@ -200,7 +226,22 @@ export function ProjectPage() {
             {tab !== "gallery" && source && <Markdown source={source} repo={repo.name} />}
 
             {tab !== "gallery" && !source && (
-              <p className="text-sm text-fg-3">This document is not available.</p>
+              <div className="rounded-md border border-dashed border-line px-5 py-8 text-center">
+                <p className="text-sm text-fg-3">
+                  {tab === "readme"
+                    ? "This repository has no README bundled with the site."
+                    : "This document is not available."}
+                </p>
+                <a
+                  href={`${repo.url}#readme`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm text-fg-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg hover:decoration-fg"
+                >
+                  Read it on GitHub
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             )}
           </div>
         </div>

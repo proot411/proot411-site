@@ -90,18 +90,29 @@ export function graphTone(repo: string): string {
   return GRAPH_TONES[idx];
 }
 
+/**
+ * Dates are pinned to UTC. The server renders in UTC and a visitor's browser
+ * may not be, so without an explicit zone the same timestamp would format to
+ * two different days and hydration would discard the server's markup.
+ * Commit history is UTC by definition anyway, so this also matches the graph.
+ */
 export function shortDate(iso: string | null): string {
   if (!iso) return "—";
   return new Date(iso).toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 
-export function relTime(iso: string | null): string {
+/**
+ * Relative age. `now` is threaded in rather than read from the clock so the
+ * server and the browser's first render agree — see `src/lib/clock.ts`.
+ */
+export function relTime(iso: string | null, now: number): string {
   if (!iso) return "—";
-  const diff = Date.now() - new Date(iso).getTime();
+  const diff = now - new Date(iso).getTime();
   const mins = Math.round(diff / 60000);
   if (mins < 1) return "just now";
   if (mins < 60) return `${mins}m ago`;

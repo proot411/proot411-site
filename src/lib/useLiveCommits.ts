@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import useSWR from "swr";
 import { data, type Commit, type Snapshot } from "./data";
 
@@ -34,7 +35,13 @@ function fetcher(url: string) {
   })();
 }
 
+/**
+ * Read the cross-session cache. Only ever called from an effect: reading it
+ * during render would crash on the server (no `localStorage`) and would give
+ * the browser a first render that disagrees with the prerendered HTML.
+ */
 function readCache(): GhEvent[] | null {
+  if (typeof localStorage === "undefined") return null;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
@@ -104,14 +111,17 @@ export type LiveState = {
 };
 
 /**
- * Live commit feed. SWR gives us request deduplication, a60 s stale window,
+ * Live commit feed. SWR gives us request deduplication, a 60 s stale window,
  * focus/reconnect revalidation and a background poll — and falls back to the
  * bundled snapshot when GitHub rate-limits us, so the page never goes blank.
+ *
+ * The cross-session localStorage cache is deliberately *not* passed as
+ * `fallbackData`: that would make the browser's first render differ from the
+ * prerendered HTML and hydration would throw the server markup away. It is
+ * seeded after mount instead.
  */
 export function useLiveCommits(): LiveState {
-  const initial = readCache();
   const { data: events, error, isValidating, mutate } = useSWR<GhEvent[]>(API, fetcher, {
-    fallbackData: initial ?? undefined,
     dedupingInterval: STALE_MS,
     refreshInterval: REFRESH_MS,
     revalidateOnFocus: false,
@@ -120,6 +130,15 @@ export function useLiveCommits(): LiveState {
     shouldRetryOnError: false,
     onSuccess: (d) => writeCache(d),
   });
+
+  // Seed from the previous session's cache once we're on the client. SWR
+  // revalidates right after, so this only covers the gap before the response.
+  useEffect(() => {
+    const cached = readCache();
+    if (cached && cached.length > 0) void mutate(cached, false);
+    // `mutate` is stable for the lifetime of the key.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const live = events ? eventsToCommits(events) : [];
 

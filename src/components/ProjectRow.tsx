@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Repo } from "../lib/data";
 import { shortDate, relTime } from "../lib/data";
+import { useNow } from "../lib/clock";
 import { ArrowRight } from "./icons";
 import { PipelineDiagram } from "./PipelineDiagram";
 import { SmartImage } from "./SmartImage";
@@ -23,6 +24,9 @@ export function ProjectRow({
   commitCount: number;
   coverUrl: string | null;
 }) {
+  // Corrected to real time after mount; first render matches the prerendered HTML.
+  const now = useNow(0);
+
   return (
     <Link
       to={`/${slug(repo.name)}`}
@@ -59,7 +63,7 @@ export function ProjectRow({
           <span>{repo.license || "no license"}</span>
           <span className="text-line-strong">·</span>
           <span title={shortDate(repo.pushedAt)}>
-            pushed {relTime(repo.pushedAt)}
+            pushed {relTime(repo.pushedAt, now)}
           </span>
         </div>
       </div>

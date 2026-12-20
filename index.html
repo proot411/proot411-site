@@ -5,6 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#090909" />
+    <!--
+      SEO block. The prerender script replaces everything between the markers
+      below with the route's own title, description, canonical, Open Graph,
+      Twitter and JSON-LD tags, plus the build timestamp the client's clock
+      reads back so hydration matches. In dev the defaults stand.
+    -->
+    <!--seo-start-->
     <title>proot411</title>
     <meta
       name="description"
@@ -16,6 +23,7 @@
       content="Projects, research and commit history of proot411 — OpenWatch, CamIP, WinToRTSP and ms2109-d7-hdmi-led."
     />
     <meta property="og:type" content="website" />
+    <!--seo-end-->
   </head>
   <body>
     <div id="root"></div>
