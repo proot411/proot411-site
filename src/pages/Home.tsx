@@ -1,6 +1,6 @@
 import avatarUrl from "../assets/avatar.webp";
 import { SiteHeader } from "../components/SiteHeader";
-import { CommitTimeline } from "../components/CommitTimeline";
+import { CommitHeatmap } from "../components/CommitHeatmap";
 import { LiveFeed } from "../components/LiveFeed";
 import { ProjectRow } from "../components/ProjectRow";
 import { Mark } from "../components/Mark";
@@ -9,26 +9,14 @@ import { coverFor } from "../lib/covers";
 import {
   data,
   FEATURED_ORDER,
-  activeDays,
   repoMeta,
   shortDate,
-  totalCommits,
   type Repo,
 } from "../lib/data";
 import { useLiveCommits } from "../lib/useLiveCommits";
 
-function earliestCommit(): string | null {
-  let min: string | null = null;
-  for (const list of Object.values(data.commits)) {
-    for (const c of list) {
-      if (c.date && (!min || c.date < min)) min = c.date;
-    }
-  }
-  return min;
-}
-
 export function Home() {
-  const { commits, status, updatedAt, refreshing, refresh } = useLiveCommits();
+  const { commits, status, offline, updatedAt, refreshing, refresh } = useLiveCommits();
 
   const featured: Repo[] = FEATURED_ORDER.map((n) => repoMeta(n)).filter(
     (r): r is Repo => Boolean(r)
@@ -36,13 +24,23 @@ export function Home() {
   const others = data.repos.filter((r) => !r.featured);
 
   const counts: Record<string, number> = {};
-  for (const c of commits) counts[c.repo] = (counts[c.repo] || 0) + 1;
+  const activeDates = new Set<string>();
+  let firstCommit: string | null = null;
+  for (const c of commits) {
+    counts[c.repo] = (counts[c.repo] || 0) + 1;
+    if (c.date) {
+      activeDates.add(c.date.slice(0, 10));
+      if (!firstCommit || c.date < firstCommit) firstCommit = c.date;
+    }
+  }
 
+  // Derived from `commits`, which starts as the bundled snapshot and swaps to
+  // the fetched copy — the first render therefore matches the prerendered HTML.
   const stats = [
     { label: "Repositories", value: String(data.owner.publicRepos) },
-    { label: "Commits", value: String(totalCommits()) },
-    { label: "Active days", value: String(activeDays()) },
-    { label: "First commit", value: shortDate(earliestCommit()) },
+    { label: "Commits", value: String(commits.length) },
+    { label: "Active days", value: String(activeDates.size) },
+    { label: "First commit", value: shortDate(firstCommit) },
   ];
 
   const bio = (data.owner.bio || "").replace(/\r\n/g, "\n").trim();
@@ -103,9 +101,10 @@ export function Home() {
         </section>
 
         {/* ---------- The graph is the hero ---------- */}
-        <CommitTimeline
+        <CommitHeatmap
           commits={commits}
           status={status}
+          offline={offline}
           updatedAt={updatedAt}
           refreshing={refreshing}
           onRefresh={refresh}
@@ -119,9 +118,9 @@ export function Home() {
                 Latest commits
               </h2>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-fg-2">
-                Read straight from the GitHub events API and merged with the bundled
-                snapshot, so the list keeps working when the API rate-limits an
-                anonymous visitor.
+                Fetched once when the page loads from this site's own Cloudflare
+                Worker — a fresh GitHub snapshot, shared edge-cached for ten
+                minutes — with the bundled build-time data as the fallback.
               </p>
             </div>
             <LiveFeed commits={commits} limit={6} />

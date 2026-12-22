@@ -1,17 +1,17 @@
-# proot411.github.io
+# proot411-site
 
 A dark, monochrome profile site for [github.com/proot411](https://github.com/proot411), built
-around a live commit graph and one documentation-grade page per featured repository.
+around a GitHub-style commit heatmap and one documentation-grade page per featured repository.
 
 - **Home** — oversized `proot411` wordmark, the verbatim GitHub bio, a factual stat row, an
-  account-wide daily commit timeline, a live feed read from the GitHub events API, and
-  full-width evidence rows with real screenshots.
+  account-wide daily commit heatmap, a feed of recent commits, and full-width evidence rows
+  with real screenshots.
 - **Project pages** — `OpenWatch`, `CamIP`, `WinToRTSP`, `ms2109-d7-hdmi-led`, each rendered
   from that repository's own README with a scroll-synced table of contents, structured
   callouts for safety/authorship notices, an image gallery, and the repo's `AGENTS.md` and
   `docs/` research.
 
-No CMS, no backend. Everything is static files plus one unauthenticated GitHub API call.
+No CMS. Everything is static files plus one small Worker that answers `GET /api/activity`.
 
 ## Stack
 
@@ -53,7 +53,7 @@ JavaScript still reads the full README — the OpenWatch page ships **6,259 word
 | --- | --- |
 | `index.html`, `<repo>.html` | Full markup per route, plus that route's own `<head>` |
 | `robots.txt` | Allows all crawlers, explicitly naming GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, CCBot and Bytespider; points at the sitemap |
-| `sitemap.xml` | All 9 routes with `lastmod` from each repo's `pushedAt` |
+| `sitemap.xml` | All 11 routes with `lastmod` from each repo's `pushedAt` |
 | `llms.txt` | [llmstxt.org](https://llmstxt.org) map: bio, per-repo summaries, page links |
 | `llms-full.txt` | Every README, `AGENTS.md` and research doc concatenated — 220 KB, 15 sources |
 
@@ -78,17 +78,23 @@ discards it and renders fresh instead of throwing React error #418.
 
 ```
 GitHub API ──► scripts/fetch-data.mjs ──► src/data/snapshot.json   (build-time fallback)
-GitHub API ──► useLiveCommits (SWR)     (runtime, 60s dedupe, localStorage cache)
+GitHub API ──► src/worker.ts ──► GET /api/activity                  (runtime, edge-cached 10 min)
 README.md ──► scripts/build-content.mjs ──► content/<repo>/*.md
 *.png/*.jpg ─► scripts/optimize-images.mjs ─► src/assets/images/*.webp + images.json
 SSR bundle ──► scripts/prerender.mjs ──► dist/<route>.html + robots/sitemap/llms
 ```
 
-At runtime the site reads `https://api.github.com/users/proot411/events/public`. Anonymous
-requests get 60/hour, so the bundled snapshot is the fallback and a localStorage copy is the
-second layer — seeded from an effect after mount, never during render, because reading it
-server-side would crash and would make the browser's first render disagree with the HTML.
-The graph and feed keep working when the API rate-limits a visitor.
+At runtime the page fetches `GET /api/activity` **once, when it loads** — no polling. The
+Worker (`src/worker.ts`) reads a GitHub token from the account's Secrets Store (binding
+`GITHUB_TOKEN` → secret `commit-monitor`), rebuilds the same snapshot shape as
+`fetch-data.mjs` (~12 authenticated requests), and caches one build on the edge for ten
+minutes, so a burst of page loads shares a single sweep. The token never reaches the
+browser and no anonymous GitHub budget is spent per visitor.
+
+Any failure answers `503` and the client keeps the bundled snapshot — the same data the
+prerenderer wrote into the static HTML, so the first render (and hydration) always matches.
+There is deliberately no localStorage layer: anything read from storage during the first
+render would disagree with the server's markup.
 
 `src/data/images.json` records the intrinsic pixel size of every screenshot so the gallery can
 reserve the exact box each image will occupy. Several CamIP captures are portrait phone
@@ -96,19 +102,34 @@ screenshots; without this they would be cropped to slivers.
 
 ## Deploying
 
-The site deploys to **Cloudflare Workers** as an assets-only Worker — there is no server
-code. `wrangler.jsonc` is the source of truth:
+The site deploys to **Cloudflare Workers**: static assets plus one Worker script that serves
+`GET /api/activity`. `wrangler.jsonc` is the source of truth:
 
 ```jsonc
 {
   "name": "proot411-site",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-19",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "secrets_store_secrets": [
+    {
+      "binding": "GITHUB_TOKEN",
+      "store_id": "4bdbc4812f234d53a0b0b1aacb22601f",
+      "secret_name": "commit-monitor"
+    }
+  ]
 }
 ```
+
+`run_worker_first: ["/api/*"]` means only API paths reach the Worker; every other request is
+served straight from `./dist`. In the Worker, non-`/api` requests are handed to
+`env.ASSETS.fetch(request)` as a belt-and-braces fallback. The Secrets Store binding is read
+with `await env.GITHUB_TOKEN.get()` — the token exists only at the edge.
 
 `not_found_handling: "single-page-application"` makes any path with no matching file serve
 `index.html` with a `200`, so deep links such as `/openwatch` survive a hard refresh. The app

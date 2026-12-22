@@ -1,15 +1,30 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "proot411-site",
-  // Assets-only Worker: no `main` entry point, no server code. Every request is
-  // served from ./dist, which `npm run build` produces.
+  // Static assets plus one dynamic route: `GET /api/activity` builds a fresh
+  // commit snapshot with the GitHub token from the Secrets Store. Only /api/*
+  // reaches the Worker — every other request is served straight from ./dist,
+  // with unknown paths falling back to index.html so react-router can render
+  // its in-app "No such page" screen (no platform 404 page is shipped).
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-19",
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
-    // Deep links such as /openwatch must return index.html with a 200 so
-    // react-router can render them. The app shows its own in-app "No such page"
-    // screen for genuinely missing routes, so no platform 404 page is shipped.
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Account-level secret store `githubsecrets`, secret `commit-monitor`.
+  // `binding` is the name the Worker reads via env.GITHUB_TOKEN.get().
+  // Secrets Store values are not readable in local dev unless a local secret
+  // is created — without one the endpoint answers 503 and the site serves the
+  // bundled snapshot, which is exactly the production fallback path.
+  "secrets_store_secrets": [
+    {
+      "binding": "GITHUB_TOKEN",
+      "store_id": "4bdbc4812f234d53a0b0b1aacb22601f",
+      "secret_name": "commit-monitor"
+    }
+  ]
 }

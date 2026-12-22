@@ -240,6 +240,41 @@ body {
   .skeleton {
     @apply relative overflow-hidden rounded bg-raised animate-pulse;
   }
+  /* ---------- Commit heatmap ----------
+     GitHub-style contribution grid: one square per day, Sunday-aligned week
+     columns, brightness as commit count. Cell size scales up at md so the
+     grid keeps its density on desktop without needing a horizontal scroll. */
+  .heatmap {
+    --cell: 15px;
+    --gap: 3px;
+    --wd: 24px; /* weekday label column width */
+  }
+  @media (min-width: 768px) {
+    .heatmap {
+      --cell: 22px;
+      --gap: 5px;
+    }
+  }
+
+  /* The swipe: cells rise into place column by column, left to right.
+     Pure CSS keyed off the --col variable each cell carries, so the
+     prerendered HTML starts animating on first paint — no hydration wait,
+     no JS timer, and React re-renders never restart it (same element,
+     same class). */
+  @keyframes heat-cell-in {
+    from {
+      opacity: 0;
+      transform: translate(-6px, 5px) scale(0.55);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .heatmap-cell {
+    animation: heat-cell-in 340ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+    animation-delay: calc(var(--col, 0) * 16ms);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -249,5 +284,10 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  /* The global clamp above would still leave cells invisible through their
+     stagger delay — skip the entrance entirely instead. */
+  .heatmap-cell {
+    animation: none;
   }
 }
