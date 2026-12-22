@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:59:29.278Z",
+  "generatedAt": "2026-12-22T20:51:28.134Z",
   "owner": {
     "login": "proot411",
     "name": "Proto-agent",
@@ -21,14 +21,14 @@
       "language": "TypeScript",
       "topics": [],
       "createdAt": "2026-12-19T14:43:35Z",
-      "pushedAt": "2026-12-22T14:59:03Z",
+      "pushedAt": "2026-12-22T15:02:36Z",
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "license": null,
       "url": "https://github.com/proot411/proot411-site",
       "defaultBranch": "main",
-      "size": 3611,
+      "size": 3631,
       "featured": false
     },
     {
@@ -178,6 +178,13 @@
   ],
   "commits": {
     "proot411-site": [
+      {
+        "sha": "5c1c95c267a570e25ee11ead823a64acb0a9143e",
+        "message": "Document the scheduled snapshot refresh and drop the dead Pages pipeline",
+        "date": "2026-12-22T15:02:34Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/proot411-site/commit/5c1c95c267a570e25ee11ead823a64acb0a9143e"
+      },
       {
         "sha": "92095bb8814587fd5a30d1c36d7d09dcfc1e6b0a",
         "message": "Break the refresh workflow's self-perpetuating commit loop",
