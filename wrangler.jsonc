@@ -15,16 +15,7 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  // Account-level secret store `githubsecrets`, secret `commit-monitor`.
-  // `binding` is the name the Worker reads via env.GITHUB_TOKEN.get().
-  // Secrets Store values are not readable in local dev unless a local secret
-  // is created — without one the endpoint answers 503 and the site serves the
-  // bundled snapshot, which is exactly the production fallback path.
-  "secrets_store_secrets": [
-    {
-      "binding": "GITHUB_TOKEN",
-      "store_id": "4bdbc4812f234d53a0b0b1aacb22601f",
-      "secret_name": "commit-monitor"
-    }
-  ]
+  // TEMPORARY BISECTION: secrets_store_secrets removed to test whether the
+  // build token can link a Secrets Store binding at deploy time. Restored
+  // once the build log confirms the real failure cause.
 }
