@@ -171,8 +171,9 @@ writeFileSync(
   )} ${snapshot.repos.length} public repositories, ${totalCommits} commits tracked.
 
 This site is a static, prerendered profile. Every page below exists as plain
-HTML and can be fetched without JavaScript. The commit graph is rendered from
-a bundled snapshot of the GitHub API; live data is layered on client-side.
+HTML and can be fetched without JavaScript. The commit heatmap is rendered
+from a bundled snapshot; with JavaScript the page fetches one fresh copy from
+this site's own /api/activity endpoint, edge-cached for ten minutes.
 
 ## Featured projects
 
@@ -184,7 +185,7 @@ ${others.map(repoLine).join("\n")}
 
 ## Pages
 
-- [Overview](${SITE_URL}/): profile, live commit graph, and evidence rows for each featured repository
+- [Overview](${SITE_URL}/): profile, commit heatmap, and evidence rows for each featured repository
 - [llms-full.txt](${SITE_URL}/llms-full.txt): complete README, AGENTS.md and research docs for every featured project, as Markdown
 - [sitemap.xml](${SITE_URL}/sitemap.xml): all prerendered routes
 
