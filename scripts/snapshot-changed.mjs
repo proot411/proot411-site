@@ -4,9 +4,10 @@
  * in any way that matters. Used by the refresh workflow to decide whether a
  * commit (and therefore a site rebuild) is warranted.
  *
- * `generatedAt` is deliberately excluded: it moves on every single run, so
- * including it would push a commit — and trigger a Cloudflare build — once an
- * hour even when nothing about the data changed.
+ * Volatile fields are excluded on purpose. `generatedAt` moves on every run,
+ * and the workflow's own push moves `pushedAt`/`size` — committing on any of
+ * them would rebuild the site once an hour forever with no new data.
+ * A genuine push always changes the commit list, which is compared in full.
  *
  * Sets `changed=true|false` on $GITHUB_OUTPUT when running in Actions.
  */
@@ -22,6 +23,13 @@ const REL = "src/data/snapshot.json";
 function normalize(raw) {
   const snapshot = JSON.parse(raw);
   delete snapshot.generatedAt;
+  // The workflow's own push moves these on proot411-site every run, even when
+  // no real work happened. A genuine push always changes the commit list too,
+  // so nothing worth rebuilding is lost by ignoring them here.
+  for (const repo of snapshot.repos ?? []) {
+    delete repo.pushedAt;
+    delete repo.size;
+  }
   return JSON.stringify(snapshot);
 }
 

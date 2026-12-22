@@ -16,6 +16,14 @@ const OWNER = "proot411";
 
 const FEATURED = ["OpenWatch", "CamIP", "WinToRTSP", "ms2109-d7-hdmi-led"];
 
+/**
+ * Commits made by the scheduled refresh workflow itself. They are excluded so
+ * the snapshot never records its own pushes — otherwise every run sees its own
+ * previous commit as new data, commits again, and the schedule rebuilds the
+ * site once an hour forever.
+ */
+const BOT_AUTHOR = "github-actions[bot]";
+
 function gh(path) {
   const token = process.env.GITHUB_TOKEN;
   const args = ["api", path];
@@ -39,7 +47,9 @@ const byName = Object.fromEntries(repos.map((r) => [r.name, r]));
 const perRepo = {};
 for (const r of repos) {
   const commits = safe(`repos/${OWNER}/${r.name}/commits?per_page=100`, []);
-  perRepo[r.name] = commits.map((c) => ({
+  perRepo[r.name] = commits
+    .filter((c) => c.commit.author?.name !== BOT_AUTHOR && c.commit.committer?.name !== BOT_AUTHOR)
+    .map((c) => ({
     sha: c.sha,
     message: (c.commit.message || "").split("\n")[0].slice(0, 200),
     date: c.commit.author?.date || c.commit.committer?.date || null,
