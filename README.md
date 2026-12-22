@@ -34,6 +34,15 @@ The three pipeline scripts are idempotent and independent — re-run only the on
 changed. `npm run data` needs `gh` authenticated; `npm run images` needs `gh`, `curl` and
 ImageMagick.
 
+`.github/workflows/refresh-data.yml` runs `npm run data` **hourly**, so the snapshot no longer
+goes stale between manual runs. It commits only when the data actually changed
+(`scripts/snapshot-changed.mjs` ignores `generatedAt`, `pushedAt` and `size`, and `fetch-data.mjs`
+skips the workflow's own `github-actions[bot]` commits — without both guards the schedule would
+rebuild the site once an hour forever). The commit pushes to `main`, which triggers the Cloudflare
+build, so the prerendered HTML, sitemap and `llms` files follow along automatically. The build runs
+before the commit, so a bad snapshot fails the job and the live site keeps serving the last good
+build.
+
 ## SEO and LLM discoverability
 
 The site is **prerendered**: `vite build --ssr src/entry-server.tsx` produces a server bundle,
@@ -131,10 +140,6 @@ For a sub-path deployment rather than the root, set `VITE_BASE_PATH` when buildi
 ```bash
 VITE_BASE_PATH=/some-prefix/ npm run build
 ```
-
-`.github/workflows/deploy.yml` is a leftover GitHub Pages pipeline and is not used by the
-Cloudflare deployment; it can be deleted.
-
 
 
 ## Design notes
