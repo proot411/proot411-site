@@ -15,7 +15,16 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  // TEMPORARY BISECTION: secrets_store_secrets removed to test whether the
-  // build token can link a Secrets Store binding at deploy time. Restored
-  // once the build log confirms the real failure cause.
+  // `secrets_store_secrets` is deliberately absent: linking it fails the
+  // Workers Builds deploy (the build token lacks "Secrets Store Write" —
+  // builds failed with it present, went green without). Until the token is
+  // fixed in Settings > Build > Build Configuration, the Worker reads a
+  // plain dashboard secret named GITHUB_TOKEN instead (never deleted by a
+  // deploy), or answers 503 and the site serves the bundled snapshot.
+  // To restore once the token has the permission, add:
+  //   "secrets_store_secrets": [
+  //     { "binding": "GITHUB_TOKEN",
+  //       "store_id": "4bdbc4812f234d53a0b0b1aacb22601f",
+  //       "secret_name": "commit-monitor" }
+  //   ]
 }

@@ -17,9 +17,25 @@
 
 type Env = {
   ASSETS: { fetch(request: Request): Promise<Response> };
-  /** Secrets Store binding — `.get()` resolves the stored token. */
-  GITHUB_TOKEN: { get(): Promise<string> };
+  /**
+   * The GitHub token, read the same way whichever form it takes:
+   * - Secrets Store binding (`secrets_store_secrets` in wrangler.jsonc) →
+   *   an object resolved with `.get()`;
+   * - plain Worker secret (dashboard → Settings → Variables and Secrets) →
+   *   a string. Wrangler never deletes dashboard secrets on deploy.
+   * Neither ever reaches the browser. A missing binding throws, which the
+   * fetch handler turns into a 503 the client answers with its bundled
+   * snapshot.
+   */
+  GITHUB_TOKEN: string | { get(): Promise<string> };
 };
+
+async function readToken(env: Env): Promise<string> {
+  const v = env.GITHUB_TOKEN;
+  if (typeof v === "string") return v;
+  if (v && typeof v.get === "function") return await v.get();
+  throw new Error("GITHUB_TOKEN binding missing");
+}
 
 const OWNER = "proot411";
 const FEATURED = ["OpenWatch", "CamIP", "WinToRTSP", "ms2109-d7-hdmi-led"];
@@ -183,7 +199,7 @@ export default {
     }
 
     try {
-      const token = await env.GITHUB_TOKEN.get();
+      const token = await readToken(env);
       const snapshot = await buildSnapshot(token);
       const headers: Record<string, string> = {
         "cache-control": "public, max-age=600",
