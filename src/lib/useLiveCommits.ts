@@ -41,8 +41,6 @@ export type LiveState = {
   commits: LiveCommit[];
   /** "fetched" = fresh from /api/activity; "snapshot" = bundled build data. */
   status: "fetched" | "snapshot";
-  /** The endpoint answered with an error — the snapshot is all there is. */
-  offline: boolean;
   updatedAt: number | null;
   refresh: () => void;
   refreshing: boolean;
@@ -58,7 +56,7 @@ export type LiveState = {
  * with the server's markup.
  */
 export function useLiveCommits(): LiveState {
-  const { data: fresh, error, isValidating, mutate } = useSWR<Snapshot>(API, fetcher, {
+  const { data: fresh, isValidating, mutate } = useSWR<Snapshot>(API, fetcher, {
     dedupingInterval: DEDUPE_MS,
     refreshInterval: 0, // fetch on load only — nothing polls
     revalidateOnFocus: false,
@@ -72,7 +70,6 @@ export function useLiveCommits(): LiveState {
   return {
     commits,
     status: fresh ? "fetched" : "snapshot",
-    offline: Boolean(error),
     updatedAt: fresh ? lastSuccessAt : null,
     refresh: () => void mutate(),
     refreshing: isValidating,

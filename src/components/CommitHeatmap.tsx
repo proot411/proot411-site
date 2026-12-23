@@ -76,14 +76,12 @@ function dayKey(t: number): string {
 export function CommitHeatmap({
   commits,
   status,
-  offline,
   updatedAt,
   refreshing,
   onRefresh,
 }: {
   commits: LiveCommit[];
   status: "fetched" | "snapshot";
-  offline: boolean;
   updatedAt: number | null;
   refreshing: boolean;
   onRefresh: () => void;
@@ -251,9 +249,7 @@ export function CommitHeatmap({
                   ? updatedAt
                     ? `fetched ${relLabel(now, updatedAt)}`
                     : "fetched"
-                  : offline
-                    ? "bundled snapshot · offline"
-                    : "bundled snapshot"}
+                  : "bundled snapshot"}
             </span>
             <Tooltip label="Refresh commit data">
               <button

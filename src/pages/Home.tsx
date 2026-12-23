@@ -16,7 +16,7 @@ import {
 import { useLiveCommits } from "../lib/useLiveCommits";
 
 export function Home() {
-  const { commits, status, offline, updatedAt, refreshing, refresh } = useLiveCommits();
+  const { commits, status, updatedAt, refreshing, refresh } = useLiveCommits();
 
   const featured: Repo[] = FEATURED_ORDER.map((n) => repoMeta(n)).filter(
     (r): r is Repo => Boolean(r)
@@ -104,7 +104,6 @@ export function Home() {
         <CommitHeatmap
           commits={commits}
           status={status}
-          offline={offline}
           updatedAt={updatedAt}
           refreshing={refreshing}
           onRefresh={refresh}
