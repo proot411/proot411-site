@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T23:28:58.769Z",
+  "generatedAt": "2026-12-23T01:23:30.593Z",
   "owner": {
     "login": "proot411",
     "name": "Proto-agent",
@@ -21,14 +21,14 @@
       "language": "TypeScript",
       "topics": [],
       "createdAt": "2026-12-19T14:43:35Z",
-      "pushedAt": "2026-12-22T23:26:48Z",
+      "pushedAt": "2026-12-23T00:10:14Z",
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "license": null,
       "url": "https://github.com/proot411/proot411-site",
       "defaultBranch": "main",
-      "size": 3633,
+      "size": 3658,
       "featured": false
     },
     {
@@ -178,6 +178,34 @@
   ],
   "commits": {
     "proot411-site": [
+      {
+        "sha": "1bbbc55c796f241808e02e9c5d0ae9b575fbfe19",
+        "message": "README: document the token's two accepted forms and the blocked store binding",
+        "date": "2026-12-23T00:10:13Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/proot411-site/commit/1bbbc55c796f241808e02e9c5d0ae9b575fbfe19"
+      },
+      {
+        "sha": "1a616067c54975869c4d3904bb233ca927403a50",
+        "message": "Accept the GitHub token as either a Secrets Store binding or a plain secret",
+        "date": "2026-12-22T23:58:06Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/proot411-site/commit/1a616067c54975869c4d3904bb233ca927403a50"
+      },
+      {
+        "sha": "7df53f9775aae6f8a4ba5a31e0b6064c4eeb7046",
+        "message": "Bisect: drop secrets_store_secrets to isolate Workers Build failure",
+        "date": "2026-12-22T23:52:54Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/proot411-site/commit/7df53f9775aae6f8a4ba5a31e0b6064c4eeb7046"
+      },
+      {
+        "sha": "5edf8cf4cf9b83f41cb194ade0c556de053c4bdc",
+        "message": "Refresh snapshot: new repo description, Worker-era llms.txt copy",
+        "date": "2026-12-22T23:29:31Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/proot411-site/commit/5edf8cf4cf9b83f41cb194ade0c556de053c4bdc"
+      },
       {
         "sha": "401ec274769d435584f36b0b47090150dfd76a82",
         "message": "Serve commit data from a Worker, replace bar chart with heatmap",
