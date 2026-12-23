@@ -85,11 +85,11 @@ SSR bundle ──► scripts/prerender.mjs ──► dist/<route>.html + robots/
 ```
 
 At runtime the page fetches `GET /api/activity` **once, when it loads** — no polling. The
-Worker (`src/worker.ts`) reads a GitHub token from the account's Secrets Store (binding
-`GITHUB_TOKEN` → secret `commit-monitor`), rebuilds the same snapshot shape as
-`fetch-data.mjs` (~12 authenticated requests), and caches one build on the edge for ten
-minutes, so a burst of page loads shares a single sweep. The token never reaches the
-browser and no anonymous GitHub budget is spent per visitor.
+Worker (`src/worker.ts`) reads a GitHub token from `env.GITHUB_TOKEN` — either a Secrets
+Store binding or a plain Worker secret, both invisible to the browser — rebuilds the same
+snapshot shape as `fetch-data.mjs` (~12 authenticated requests), and caches one build on
+the edge for ten minutes, so a burst of page loads shares a single sweep. No anonymous
+GitHub budget is spent per visitor.
 
 Any failure answers `503` and the client keeps the bundled snapshot — the same data the
 prerenderer wrote into the static HTML, so the first render (and hydration) always matches.
@@ -115,21 +115,24 @@ The site deploys to **Cloudflare Workers**: static assets plus one Worker script
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
-  },
-  "secrets_store_secrets": [
-    {
-      "binding": "GITHUB_TOKEN",
-      "store_id": "4bdbc4812f234d53a0b0b1aacb22601f",
-      "secret_name": "commit-monitor"
-    }
-  ]
+  }
 }
 ```
 
 `run_worker_first: ["/api/*"]` means only API paths reach the Worker; every other request is
 served straight from `./dist`. In the Worker, non-`/api` requests are handed to
-`env.ASSETS.fetch(request)` as a belt-and-braces fallback. The Secrets Store binding is read
-with `await env.GITHUB_TOKEN.get()` — the token exists only at the edge.
+`env.ASSETS.fetch(request)` as a belt-and-braces fallback.
+
+The token arrives as `env.GITHUB_TOKEN` in either of two forms, and `src/worker.ts` accepts
+both: a Secrets Store binding (`secrets_store_secrets` in `wrangler.jsonc`, read with
+`await env.GITHUB_TOKEN.get()`), or a plain Worker secret named `GITHUB_TOKEN` set in the
+dashboard (a string; wrangler never deletes dashboard secrets on deploy). **Current state:**
+the `secrets_store_secrets` block is commented out in `wrangler.jsonc` because Workers
+Builds' deploy token lacks the `Secrets Store Write` permission — builds fail with the
+block, go green without it — so the endpoint currently expects the plain dashboard secret;
+with neither present it answers `503` and the site serves the bundled snapshot. The
+comment in `wrangler.jsonc` records the exact block to restore once the build token is
+fixed.
 
 `not_found_handling: "single-page-application"` makes any path with no matching file serve
 `index.html` with a `200`, so deep links such as `/openwatch` survive a hard refresh. The app
