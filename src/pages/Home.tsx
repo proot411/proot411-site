@@ -194,7 +194,7 @@ export function Home() {
             href="https://github.com/proot411"
             target="_blank"
             rel="noreferrer noopener"
-            className="flex items-center gap-1.5 font-mono text-xs text-fg-3 transition-colors hover:text-fg"
+            className="flex items-center gap-1.5 font-mono text-xs text-fg-3 underline-offset-4 transition-colors hover:underline"
           >
             github.com/proot411
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -79,7 +79,7 @@ export function ProjectPage() {
       <main className="mx-auto max-w-6xl px-5">
         {/* ---------- breadcrumb ---------- */}
         <nav className="flex items-center gap-2 pt-8 font-mono text-[11px] uppercase tracking-widest text-fg-3">
-          <Link to="/" className="flex items-center gap-1 transition-colors hover:text-fg">
+          <Link to="/" className="flex items-center gap-1 underline-offset-4 transition-colors hover:underline">
             <ArrowLeft className="h-3.5 w-3.5" />
             Overview
           </Link>
@@ -135,7 +135,7 @@ export function ProjectPage() {
               </a>
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 rounded px-4 py-2 text-sm text-fg-3 transition-colors hover:text-fg"
+                className="inline-flex items-center gap-2 rounded px-4 py-2 text-sm text-fg-3 transition-colors hover:bg-surface"
               >
                 <ArrowLeft className="h-4 w-4" />
                 All projects
@@ -181,7 +181,7 @@ export function ProjectPage() {
                 className={`-mb-px border-b px-3.5 py-2.5 font-mono text-[12px] tracking-wide transition-colors ${
                   tab === t.id
                     ? "border-fg text-fg"
-                    : "border-transparent text-fg-3 hover:text-fg-2"
+                    : "border-transparent text-fg-3 hover:border-line-strong"
                 }`}
               >
                 {t.label}
@@ -214,7 +214,7 @@ export function ProjectPage() {
                     className={`rounded border px-3 py-1.5 font-mono text-[11px] transition-colors ${
                       activeDoc?.path === d.path
                         ? "border-line-strong bg-raised text-fg"
-                        : "border-line text-fg-3 hover:text-fg-2"
+                        : "border-line text-fg-3 hover:border-line-strong"
                     }`}
                   >
                     {d.name}
@@ -253,7 +253,7 @@ export function ProjectPage() {
             href={repo.url}
             target="_blank"
             rel="noreferrer noopener"
-            className="flex items-center gap-1.5 font-mono text-xs text-fg-3 transition-colors hover:text-fg"
+            className="flex items-center gap-1.5 font-mono text-xs text-fg-3 underline-offset-4 transition-colors hover:underline"
           >
             github.com/{data.owner.login}/{repo.name}
             <ArrowUpRight className="h-3.5 w-3.5" />

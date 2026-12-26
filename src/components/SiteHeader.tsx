@@ -17,8 +17,8 @@ export function SiteHeader() {
             to="/"
             end
             className={({ isActive }) =>
-              `rounded px-3 py-1.5 text-sm transition-colors ${
-                isActive ? "text-fg" : "text-fg-3 hover:text-fg-2"
+              `rounded px-3 py-1.5 text-sm transition-colors hover:bg-surface ${
+                isActive ? "font-medium text-fg" : "text-fg"
               }`
             }
           >
@@ -26,7 +26,7 @@ export function SiteHeader() {
           </NavLink>
           <Link
             to="/#projects"
-            className="rounded px-3 py-1.5 text-sm text-fg-3 transition-colors hover:text-fg-2"
+            className="rounded px-3 py-1.5 text-sm text-fg transition-colors hover:bg-surface"
           >
             Projects
           </Link>
@@ -34,7 +34,7 @@ export function SiteHeader() {
             href="https://github.com/proot411"
             target="_blank"
             rel="noreferrer noopener"
-            className="ml-1 flex h-8 w-8 items-center justify-center rounded text-fg-3 transition-colors hover:text-fg"
+            className="ml-1 flex h-8 w-8 items-center justify-center rounded text-fg transition-colors hover:bg-surface"
             aria-label="GitHub profile"
           >
             <Tooltip label="github.com/proot411">

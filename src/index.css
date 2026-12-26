@@ -19,9 +19,13 @@
   --raised: 0 0% 8%;
   --line: 0 0% 13%;
   --line-strong: 0 0% 21%;
-  --fg: 0 0% 93%;
-  --fg-2: 0 0% 64%;
-  --fg-3: 0 0% 42%;
+  /* All text is white — maximum readability (19.8:1 on --bg). Hierarchy
+     comes from weight, tracking, spacing and size only; structure comes
+     from the line/border and surface tokens. fg / fg-2 / fg-3 stay as
+     semantic aliases (all #fff) so component class names keep meaning. */
+  --fg: 0 0% 100%;
+  --fg-2: 0 0% 100%;
+  --fg-3: 0 0% 100%;
 
   --graph-hue: 142;
   --graph-sat: 55%;
