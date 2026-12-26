@@ -26,7 +26,8 @@ const SEO_START = "<!--seo-start-->";
 const SEO_END = "<!--seo-end-->";
 const ROOT_DIV = '<div id="root"></div>';
 
-const FEATURED = ["OpenWatch", "CamIP", "WinToRTSP", "ms2109-d7-hdmi-led"];
+/** Single source of truth for the featured list — shared with src/lib/data.ts. */
+const FEATURED = JSON.parse(readFileSync(new URL("../src/data/featured.json", import.meta.url), "utf8"));
 
 const snapshot = JSON.parse(readFileSync(join(ROOT, "src/data/snapshot.json"), "utf8"));
 
@@ -171,9 +172,9 @@ writeFileSync(
   )} ${snapshot.repos.length} public repositories, ${totalCommits} commits tracked.
 
 This site is a static, prerendered profile. Every page below exists as plain
-HTML and can be fetched without JavaScript. The commit heatmap is rendered
-from a bundled snapshot; with JavaScript the page fetches one fresh copy from
-this site's own /api/activity endpoint, edge-cached for ten minutes.
+HTML and can be fetched without JavaScript. Commit counts are rendered from a
+bundled snapshot; with JavaScript the page fetches one fresh copy from this
+site's own /api/activity endpoint, edge-cached for ten minutes.
 
 ## Featured projects
 
@@ -185,7 +186,7 @@ ${others.map(repoLine).join("\n")}
 
 ## Pages
 
-- [Overview](${SITE_URL}/): profile, commit heatmap, and evidence rows for each featured repository
+- [Overview](${SITE_URL}/): profile, stats, and evidence rows for each featured repository
 - [llms-full.txt](${SITE_URL}/llms-full.txt): complete README, AGENTS.md and research docs for every featured project, as Markdown
 - [sitemap.xml](${SITE_URL}/sitemap.xml): all prerendered routes
 

@@ -1,7 +1,5 @@
 import avatarUrl from "../assets/avatar.webp";
 import { SiteHeader } from "../components/SiteHeader";
-import { CommitHeatmap } from "../components/CommitHeatmap";
-import { LiveFeed } from "../components/LiveFeed";
 import { ProjectRow } from "../components/ProjectRow";
 import { Mark } from "../components/Mark";
 import { ArrowUpRight } from "../components/icons";
@@ -16,7 +14,7 @@ import {
 import { useLiveCommits } from "../lib/useLiveCommits";
 
 export function Home() {
-  const { commits, status, updatedAt, refreshing, refresh } = useLiveCommits();
+  const { commits } = useLiveCommits();
 
   const featured: Repo[] = FEATURED_ORDER.map((n) => repoMeta(n)).filter(
     (r): r is Repo => Boolean(r)
@@ -98,32 +96,6 @@ export function Home() {
               </div>
             ))}
           </dl>
-        </section>
-
-        {/* ---------- The graph is the hero ---------- */}
-        <CommitHeatmap
-          commits={commits}
-          status={status}
-          updatedAt={updatedAt}
-          refreshing={refreshing}
-          onRefresh={refresh}
-        />
-
-        {/* ---------- Live feed ---------- */}
-        <section className="mx-auto max-w-6xl px-5 py-12">
-          <div className="grid gap-8 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <div>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-3">
-                Latest commits
-              </h2>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-fg-2">
-                Fetched once when the page loads from this site's own Cloudflare
-                Worker — a fresh GitHub snapshot, shared edge-cached for ten
-                minutes — with the bundled build-time data as the fallback.
-              </p>
-            </div>
-            <LiveFeed commits={commits} limit={6} />
-          </div>
         </section>
 
         {/* ---------- Evidence rows ---------- */}

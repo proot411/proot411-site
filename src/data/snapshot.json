@@ -1,27 +1,44 @@
 {
-  "generatedAt": "2026-12-26T09:56:36.607Z",
+  "generatedAt": "2026-12-26T13:22:29.975Z",
   "owner": {
     "login": "proot411",
     "name": "Proto-agent",
     "bio": "Hi, I'm Proot411.\r\n\r\nI build projects, tools, and scripts with the assistance of generative AI. I enjoy experimenting with new ideas.",
     "avatar": "https://avatars.githubusercontent.com/u/331739989?v=4",
-    "publicRepos": 10,
+    "publicRepos": 11,
     "createdAt": "2026-09-20T18:28:10Z"
   },
   "featured": [
     "OpenWatch",
     "CamIP",
     "WinToRTSP",
-    "ms2109-d7-hdmi-led"
+    "ms2109-d7-hdmi-led",
+    "CamLink"
   ],
   "repos": [
     {
+      "name": "CamLink",
+      "description": "Turn an Android phone into a USB video monitor and streaming encoder: UVC webcam/HDMI capture preview, H.264 to OBS over UDP (MPEG-TS) and RTSP, web dashboard, MP4 recording and snapshots. Built with OpenCode.",
+      "language": "Kotlin",
+      "topics": [],
+      "createdAt": "2026-12-26T09:58:24Z",
+      "pushedAt": "2026-12-26T10:02:19Z",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": "MIT",
+      "url": "https://github.com/proot411/CamLink",
+      "defaultBranch": "main",
+      "size": 3016,
+      "featured": true
+    },
+    {
       "name": "proot411-site",
-      "description": "Dark monochrome profile site for github.com/proot411 — GitHub-style commit heatmap and a documentation page per featured repository.",
+      "description": "Dark monochrome profile site for github.com/proot411 — evidence rows and a documentation page per featured repository.",
       "language": "TypeScript",
       "topics": [],
       "createdAt": "2026-12-19T14:43:35Z",
-      "pushedAt": "2026-12-26T03:22:00Z",
+      "pushedAt": "2026-12-26T09:56:49Z",
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
@@ -177,6 +194,15 @@
     }
   ],
   "commits": {
+    "CamLink": [
+      {
+        "sha": "f98c6414e277a3b992beb6e857bbc89e56217bb4",
+        "message": "Initial release: USB video monitor + OBS streaming encoder",
+        "date": "2026-12-26T10:01:47Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/CamLink/commit/f98c6414e277a3b992beb6e857bbc89e56217bb4"
+      }
+    ],
     "proot411-site": [
       {
         "sha": "f83db851bdbdd74f7632026e20a7c732007a2db2",

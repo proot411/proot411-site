@@ -6,7 +6,7 @@
  * Run: npm run data
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,7 +14,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const OWNER = "proot411";
 
-const FEATURED = ["OpenWatch", "CamIP", "WinToRTSP", "ms2109-d7-hdmi-led"];
+/** Single source of truth for the featured list — shared with src/lib/data.ts. */
+const FEATURED = JSON.parse(readFileSync(new URL("../src/data/featured.json", import.meta.url), "utf8"));
 
 /**
  * Commits made by the scheduled refresh workflow itself. They are excluded so

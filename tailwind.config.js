@@ -12,13 +12,6 @@ export default {
         fg: "hsl(var(--fg))",
         "fg-2": "hsl(var(--fg-2))",
         "fg-3": "hsl(var(--fg-3))",
-        graph: {
-          1: "var(--g1)",
-          2: "var(--g2)",
-          3: "var(--g3)",
-          4: "var(--g4)",
-          other: "var(--g-other)",
-        },
       },
       fontFamily: {
         sans: ["Geist", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],

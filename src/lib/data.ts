@@ -1,4 +1,5 @@
 import snapshot from "../data/snapshot.json";
+import featured from "../data/featured.json";
 
 export type Commit = {
   sha: string;
@@ -42,13 +43,9 @@ export type Snapshot = {
 
 export const data = snapshot as unknown as Snapshot;
 
-export const FEATURED_ORDER = ["OpenWatch", "CamIP", "WinToRTSP", "ms2109-d7-hdmi-led"];
-
-/** Repos in graph order — first four get the graph-1..4 ramp, the rest go neutral. */
-export const REPO_ORDER: string[] = [
-  ...FEATURED_ORDER,
-  ...data.repos.map((r) => r.name).filter((n) => !FEATURED_ORDER.includes(n)),
-];
+/** Featured repos, in order — each gets a full evidence row on the home page.
+ *  Also read by scripts/{fetch-data,prerender,build-content,optimize-images}.mjs. */
+export const FEATURED_ORDER: string[] = featured;
 
 export function repoMeta(name: string): Repo | undefined {
   return data.repos.find((r) => r.name === name);
@@ -79,15 +76,6 @@ export function activeDays(): number {
 
 export function totalCommits(): number {
   return Object.values(data.commits).reduce((n, l) => n + l.length, 0);
-}
-
-const GRAPH_TONES = ["bg-graph-1", "bg-graph-2", "bg-graph-3", "bg-graph-4"] as const;
-
-/** Literal class names only — Tailwind must be able to see them at build time. */
-export function graphTone(repo: string): string {
-  const idx = REPO_ORDER.indexOf(repo);
-  if (idx < 0 || idx > 3) return "bg-graph-other";
-  return GRAPH_TONES[idx];
 }
 
 /**

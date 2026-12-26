@@ -6,7 +6,7 @@
  * Run: npm run images
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync, statSync, readFileSync } from "node:fs";
 import { dirname, join, resolve, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
@@ -17,7 +17,8 @@ const OWNER = "proot411";
 const OUT_ROOT = resolve(ROOT, "src/assets/images");
 const MAX_W = 1600;
 
-const REPOS = ["OpenWatch", "CamIP", "WinToRTSP", "ms2109-d7-hdmi-led"];
+/** Single source of truth for the featured list — shared with src/lib/data.ts. */
+const REPOS = JSON.parse(readFileSync(new URL("../src/data/featured.json", import.meta.url), "utf8"));
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
 const SKIP = /(^|\/)README\.md$/i;
 

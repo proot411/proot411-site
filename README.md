@@ -1,13 +1,12 @@
 # proot411-site
 
 A dark, monochrome profile site for [github.com/proot411](https://github.com/proot411), built
-around a GitHub-style commit heatmap and one documentation-grade page per featured repository.
+around one documentation-grade page per featured repository.
 
-- **Home** — oversized `proot411` wordmark, the verbatim GitHub bio, a factual stat row, an
-  account-wide daily commit heatmap, a feed of recent commits, and full-width evidence rows
-  with real screenshots.
-- **Project pages** — `OpenWatch`, `CamIP`, `WinToRTSP`, `ms2109-d7-hdmi-led`, each rendered
-  from that repository's own README with a scroll-synced table of contents, structured
+- **Home** — oversized `proot411` wordmark, the verbatim GitHub bio, a factual stat row, and
+  full-width evidence rows with real screenshots.
+- **Project pages** — `OpenWatch`, `CamIP`, `WinToRTSP`, `ms2109-d7-hdmi-led`, `CamLink`, each
+  rendered from that repository's own README with a scroll-synced table of contents, structured
   callouts for safety/authorship notices, an image gallery, and the repo's `AGENTS.md` and
   `docs/` research.
 
@@ -168,14 +167,8 @@ VITE_BASE_PATH=/some-prefix/ npm run build
 
 ## Design notes
 
-- **Monochrome.** The only colour on the site is the commit graph, driven by two CSS
-  variables in `src/index.css`:
-
-  ```css
-  --graph-hue: 142;
-  --graph-sat: 55%; /* set to 0% for a fully monochrome graph */
-  ```
-
+- **Monochrome.** There is no chromatic accent anywhere in the UI — hierarchy comes from
+  weight, tracking and spacing only, and structure from the line/surface tokens.
 - **One typeface.** Geist Sans for everything, Geist Mono for data, labels and code.
 - **Evidence rows, not cards.** The four featured repositories are full-width rows with a
   real screenshot and real commit counts, not a bento grid.

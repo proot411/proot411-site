@@ -6,7 +6,7 @@
  * Run: npm run content
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,7 +15,8 @@ const ROOT = resolve(__dirname, "..");
 const OWNER = "proot411";
 const CONTENT = resolve(ROOT, "content");
 
-const REPOS = ["OpenWatch", "CamIP", "WinToRTSP", "ms2109-d7-hdmi-led"];
+/** Single source of truth for the featured list — shared with src/lib/data.ts. */
+const REPOS = JSON.parse(readFileSync(new URL("../src/data/featured.json", import.meta.url), "utf8"));
 
 function gh(path) {
   return JSON.parse(execFileSync("gh", ["api", path], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
