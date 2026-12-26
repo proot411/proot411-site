@@ -18,8 +18,16 @@ export const SITE_URL = String(RAW_SITE_URL).replace(/\/+$/, "");
 
 export const SITE_NAME = "proot411";
 
-const HOME_DESCRIPTION =
-  "Projects, research and commit history of proot411 — OpenWatch, CamIP, WinToRTSP and ms2109-d7-hdmi-led.";
+/** "a, b and c" — generated from FEATURED_ORDER so a newly featured project
+ *  can never make this copy go stale. */
+function listNames(names: string[]): string {
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+const HOME_DESCRIPTION = `Projects, research and documentation of proot411 — ${listNames(
+  FEATURED_ORDER
+)}.`;
 
 export type Seo = {
   title: string;
@@ -62,7 +70,7 @@ function escapeJsonLd(value: unknown): string {
 
 function homeSeo(): Seo {
   return {
-    title: `${SITE_NAME} — projects, research and commit history`,
+    title: `${SITE_NAME} — projects, research and documentation`,
     description: HOME_DESCRIPTION,
     path: "/",
     image: avatarUrl,
