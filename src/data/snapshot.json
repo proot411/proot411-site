@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:28:46.205Z",
+  "generatedAt": "2026-12-28T17:47:49.358Z",
   "owner": {
     "login": "proot411",
     "name": "Proto-agent",
@@ -22,14 +22,14 @@
       "language": "Kotlin",
       "topics": [],
       "createdAt": "2026-12-28T03:45:26Z",
-      "pushedAt": "2026-12-28T04:18:06Z",
+      "pushedAt": "2026-12-28T13:23:47Z",
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "license": null,
       "url": "https://github.com/proot411/ObsRemote",
       "defaultBranch": "main",
-      "size": 3116,
+      "size": 3117,
       "featured": false
     },
     {
@@ -38,14 +38,14 @@
       "language": "TypeScript",
       "topics": [],
       "createdAt": "2026-12-19T14:43:35Z",
-      "pushedAt": "2026-12-26T16:23:53Z",
+      "pushedAt": "2026-12-28T06:28:56Z",
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "license": null,
       "url": "https://github.com/proot411/proot411-site",
       "defaultBranch": "main",
-      "size": 4099,
+      "size": 4110,
       "featured": false
     },
     {
@@ -211,6 +211,13 @@
   ],
   "commits": {
     "ObsRemote": [
+      {
+        "sha": "f85fe4622a610e1e465942b3be619df67dcb689a",
+        "message": "Add signed release build (R8 + keystore signing)",
+        "date": "2026-12-28T13:23:18Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/ObsRemote/commit/f85fe4622a610e1e465942b3be619df67dcb689a"
+      },
       {
         "sha": "34afb2a12b1e2bd2d076745c932065b3827f0e9b",
         "message": "Replace tablet mockups with real emulator screenshots",
