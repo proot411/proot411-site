@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T23:37:02.889Z",
+  "generatedAt": "2026-12-30T15:07:57.365Z",
   "owner": {
     "login": "proot411",
     "name": "Proto-agent",
@@ -22,14 +22,14 @@
       "language": "TypeScript",
       "topics": [],
       "createdAt": "2026-12-19T14:43:35Z",
-      "pushedAt": "2026-12-29T17:59:44Z",
+      "pushedAt": "2026-12-30T13:00:04Z",
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "license": null,
       "url": "https://github.com/proot411/proot411-site",
       "defaultBranch": "main",
-      "size": 4133,
+      "size": 4138,
       "featured": false
     },
     {
@@ -38,14 +38,14 @@
       "language": "Kotlin",
       "topics": [],
       "createdAt": "2026-12-26T09:58:24Z",
-      "pushedAt": "2026-12-29T10:17:37Z",
+      "pushedAt": "2026-12-30T11:40:35Z",
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "license": "MIT",
       "url": "https://github.com/proot411/CamLink",
       "defaultBranch": "main",
-      "size": 15408,
+      "size": 15696,
       "featured": true
     },
     {
@@ -212,6 +212,20 @@
   "commits": {
     "proot411-site": [
       {
+        "sha": "43029f3c7cd0746ee1ae1e12162836a8e4dab479",
+        "message": "Reveal images that finish before hydration; fix GIF dimensions and cache hashed assets",
+        "date": "2026-12-30T13:00:01Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/proot411-site/commit/43029f3c7cd0746ee1ae1e12162836a8e4dab479"
+      },
+      {
+        "sha": "6d5860ea23e908ce4b31c05b0af3df359fcaffed",
+        "message": "Add a Buy Me a Coffee button to the hero",
+        "date": "2026-12-30T12:26:31Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/proot411-site/commit/6d5860ea23e908ce4b31c05b0af3df359fcaffed"
+      },
+      {
         "sha": "a93e79eab12adf5fb0aa4bfae8f18256de16a38e",
         "message": "SEO: drop 'commit history', list the featured projects from featured.json",
         "date": "2026-12-26T13:26:11Z",
@@ -325,6 +339,27 @@
       }
     ],
     "CamLink": [
+      {
+        "sha": "280312738697474913e05bf327964cedca17629b",
+        "message": "Release 1.2 (versionCode 3): refresh bundled debug APK",
+        "date": "2026-12-30T11:40:22Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/CamLink/commit/280312738697474913e05bf327964cedca17629b"
+      },
+      {
+        "sha": "7bdab54b61d5fd0d4cab06fc760e23632a3779c3",
+        "message": "RTSP: TCP interleaved transport (RFC 2326 10.12)",
+        "date": "2026-12-30T11:40:11Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/CamLink/commit/7bdab54b61d5fd0d4cab06fc760e23632a3779c3"
+      },
+      {
+        "sha": "e7780a1d8c8fde13d7153782565740ad4e3995cc",
+        "message": "Services: per-output toggles (dashboard/RTSP/UDP) applied live",
+        "date": "2026-12-30T11:40:01Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/CamLink/commit/e7780a1d8c8fde13d7153782565740ad4e3995cc"
+      },
       {
         "sha": "b0576c9020304f59d28e8a4baf6642122705e73a",
         "message": "README: credit ms2109-d7-hdmi-led firmware; bump to 1.1 for release",
