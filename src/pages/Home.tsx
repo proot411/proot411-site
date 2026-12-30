@@ -2,7 +2,7 @@ import avatarUrl from "../assets/avatar.webp";
 import { SiteHeader } from "../components/SiteHeader";
 import { ProjectRow } from "../components/ProjectRow";
 import { Mark } from "../components/Mark";
-import { ArrowUpRight } from "../components/icons";
+import { ArrowUpRight, Coffee } from "../components/icons";
 import { coverFor } from "../lib/covers";
 import {
   data,
@@ -83,6 +83,19 @@ export function Home() {
             github.com/proot411
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
+
+          <div className="mt-5">
+            <a
+              href="https://www.buymeacoffee.com/proto.agent411"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 rounded border border-line px-4 py-2 text-sm text-fg transition-colors hover:border-line-strong hover:bg-surface"
+            >
+              <Coffee className="h-4 w-4" />
+              Buy me a coffee
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
 
           <dl className="mt-10 grid grid-cols-2 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
             {stats.map((s) => (
