@@ -114,7 +114,9 @@ const files = spawnSync("find", [OUT_ROOT, "-type", "f"], { encoding: "utf8" })
 for (const file of files) {
   const rel = file.slice(OUT_ROOT.length + 1);
   try {
-    const out = execFileSync("identify", ["-format", "%w %h", file], { encoding: "utf8" });
+    // `[0]` limits the read to the first frame — without it an animated GIF
+    // emits one geometry per frame with no separator, corrupting the height.
+    const out = execFileSync("identify", ["-format", "%w %h\n", `${file}[0]`], { encoding: "utf8" });
     const [w, h] = out.trim().split(/\s+/).map(Number);
     if (w && h) dims[rel] = [w, h];
   } catch {
