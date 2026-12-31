@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T10:52:34.555Z",
+  "generatedAt": "2026-12-31T18:44:49.988Z",
   "owner": {
     "login": "proot411",
     "name": "Proto-agent",
@@ -17,6 +17,22 @@
   ],
   "repos": [
     {
+      "name": "proot411-site",
+      "description": "Dark monochrome profile site for github.com/proot411 — evidence rows and a documentation page per featured repository.",
+      "language": "TypeScript",
+      "topics": [],
+      "createdAt": "2026-12-19T14:43:35Z",
+      "pushedAt": "2026-12-31T10:52:45Z",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": null,
+      "url": "https://github.com/proot411/proot411-site",
+      "defaultBranch": "main",
+      "size": 4154,
+      "featured": false
+    },
+    {
       "name": "opencode-token-usage",
       "description": "OpenCode plugin that records token usage and reports rolling-window totals (1h/24h/7d/30d/365d + lifetime) with model calls and USD cost.",
       "language": "TypeScript",
@@ -30,22 +46,6 @@
       "url": "https://github.com/proot411/opencode-token-usage",
       "defaultBranch": "main",
       "size": 21,
-      "featured": false
-    },
-    {
-      "name": "proot411-site",
-      "description": "Dark monochrome profile site for github.com/proot411 — evidence rows and a documentation page per featured repository.",
-      "language": "TypeScript",
-      "topics": [],
-      "createdAt": "2026-12-19T14:43:35Z",
-      "pushedAt": "2026-12-30T15:08:08Z",
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "url": "https://github.com/proot411/proot411-site",
-      "defaultBranch": "main",
-      "size": 4150,
       "featured": false
     },
     {
@@ -210,22 +210,6 @@
     }
   ],
   "commits": {
-    "opencode-token-usage": [
-      {
-        "sha": "ce8cb1756ff04cbcf5723f3ecbec7c38fc8ec67b",
-        "message": "Reconcile totals with session accounting and add Desktop GUI /tokens",
-        "date": "2026-12-31T07:30:17Z",
-        "author": "proot411",
-        "url": "https://github.com/proot411/opencode-token-usage/commit/ce8cb1756ff04cbcf5723f3ecbec7c38fc8ec67b"
-      },
-      {
-        "sha": "f99368e4a44e6d562e79593cfd4a3eaf3dca48e8",
-        "message": "Release: token-usage plugin for OpenCode",
-        "date": "2026-11-11T13:14:44Z",
-        "author": "proot411",
-        "url": "https://github.com/proot411/opencode-token-usage/commit/f99368e4a44e6d562e79593cfd4a3eaf3dca48e8"
-      }
-    ],
     "proot411-site": [
       {
         "sha": "43029f3c7cd0746ee1ae1e12162836a8e4dab479",
@@ -352,6 +336,22 @@
         "date": "2026-12-19T14:43:25Z",
         "author": "proot411",
         "url": "https://github.com/proot411/proot411-site/commit/6a7f0b2e454d4535fe63ddce07a8618c9f0d3099"
+      }
+    ],
+    "opencode-token-usage": [
+      {
+        "sha": "ce8cb1756ff04cbcf5723f3ecbec7c38fc8ec67b",
+        "message": "Reconcile totals with session accounting and add Desktop GUI /tokens",
+        "date": "2026-12-31T07:30:17Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/opencode-token-usage/commit/ce8cb1756ff04cbcf5723f3ecbec7c38fc8ec67b"
+      },
+      {
+        "sha": "f99368e4a44e6d562e79593cfd4a3eaf3dca48e8",
+        "message": "Release: token-usage plugin for OpenCode",
+        "date": "2026-11-11T13:14:44Z",
+        "author": "proot411",
+        "url": "https://github.com/proot411/opencode-token-usage/commit/f99368e4a44e6d562e79593cfd4a3eaf3dca48e8"
       }
     ],
     "CamLink": [
