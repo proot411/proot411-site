@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:44:49.988Z",
+  "generatedAt": "2027-01-02T13:42:06.473Z",
   "owner": {
     "login": "proot411",
     "name": "Proto-agent",
@@ -17,19 +17,35 @@
   ],
   "repos": [
     {
+      "name": "wmk",
+      "description": "WMK - decentralized invisible watermarking: offline payload embed/extract with dithered QIM on mid-frequency DCT, Reed-Solomon ECC and Ed25519 signatures. Includes a 1393-test robustness & failure benchmark with full report. Built with OpenCode.",
+      "language": "Python",
+      "topics": [],
+      "createdAt": "2026-11-28T02:44:53Z",
+      "pushedAt": "2027-01-02T08:54:40Z",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "license": null,
+      "url": "https://github.com/proot411/wmk",
+      "defaultBranch": "master",
+      "size": 7429,
+      "featured": false
+    },
+    {
       "name": "proot411-site",
       "description": "Dark monochrome profile site for github.com/proot411 — evidence rows and a documentation page per featured repository.",
       "language": "TypeScript",
       "topics": [],
       "createdAt": "2026-12-19T14:43:35Z",
-      "pushedAt": "2026-12-31T10:52:45Z",
+      "pushedAt": "2026-12-31T18:44:58Z",
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "license": null,
       "url": "https://github.com/proot411/proot411-site",
       "defaultBranch": "main",
-      "size": 4154,
+      "size": 4163,
       "featured": false
     },
     {
@@ -78,22 +94,6 @@
       "url": "https://github.com/proot411/ObsRemote",
       "defaultBranch": "main",
       "size": 3117,
-      "featured": false
-    },
-    {
-      "name": "wmk",
-      "description": "WMK - decentralized invisible watermarking: offline payload embed/extract with dithered QIM on mid-frequency DCT, Reed-Solomon ECC and Ed25519 signatures. Includes a 1393-test robustness & failure benchmark with full report. Built with OpenCode.",
-      "language": "Python",
-      "topics": [],
-      "createdAt": "2026-11-28T02:44:53Z",
-      "pushedAt": "2026-12-24T05:12:30Z",
-      "stars": 0,
-      "forks": 0,
-      "openIssues": 0,
-      "license": null,
-      "url": "https://github.com/proot411/wmk",
-      "defaultBranch": "master",
-      "size": 6614,
       "featured": false
     },
     {
@@ -210,6 +210,176 @@
     }
   ],
   "commits": {
+    "wmk": [
+      {
+        "sha": "881c35604596de5d3adf2750cca5bd6378db46df",
+        "message": "android: port visible credit and soft-decision RS fallback; release 1.1.0",
+        "date": "2027-01-02T08:54:10Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/881c35604596de5d3adf2750cca5bd6378db46df"
+      },
+      {
+        "sha": "07eb0dd33b41c20078be67b11358c8ae22f6eddd",
+        "message": "Add visible credit watermark, soft-decision RS fallback, and delta sweep evidence",
+        "date": "2027-01-02T07:44:17Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/07eb0dd33b41c20078be67b11358c8ae22f6eddd"
+      },
+      {
+        "sha": "ad80aeee26c4ac33411ec5efbdd781176fbb73ea",
+        "message": "web/api: batch cap 16 -> 64 + one-click Download all (ZIP)",
+        "date": "2026-12-24T05:12:28Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/ad80aeee26c4ac33411ec5efbdd781176fbb73ea"
+      },
+      {
+        "sha": "d9fe2d986a8d092b6d8ecdc4aa8efec0c09ba8b2",
+        "message": "api: batch encode — up to 16 images per request",
+        "date": "2026-12-23T07:01:11Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/d9fe2d986a8d092b6d8ecdc4aa8efec0c09ba8b2"
+      },
+      {
+        "sha": "2babfe4d561c0999f334a9fde2a19e4f03c1d3f8",
+        "message": "bench: 1393-test robustness & failure benchmark with full report",
+        "date": "2026-11-28T02:44:33Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/2babfe4d561c0999f334a9fde2a19e4f03c1d3f8"
+      },
+      {
+        "sha": "16164bb086c5870135b9ba218d0687877f75dca6",
+        "message": "web: encode/decode studio — interactive forms replace curl examples",
+        "date": "2026-11-18T09:04:43Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/16164bb086c5870135b9ba218d0687877f75dca6"
+      },
+      {
+        "sha": "f05db6ebb33a0042ca0125db63297ca24b2c3757",
+        "message": "web: WMK Studio index page — Android identity, phone + PC layouts",
+        "date": "2026-11-18T06:01:00Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/f05db6ebb33a0042ca0125db63297ca24b2c3757"
+      },
+      {
+        "sha": "1f82b137532e3dbb410c01ab0c87ec44e7f61bbf",
+        "message": "api: add service index at GET /",
+        "date": "2026-11-18T03:52:33Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/1f82b137532e3dbb410c01ab0c87ec44e7f61bbf"
+      },
+      {
+        "sha": "ed7cae5ea2174eed7d9f1b20122bbf80fa310188",
+        "message": "tests: regenerate robustness report from final full-suite run",
+        "date": "2026-11-18T03:47:23Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/ed7cae5ea2174eed7d9f1b20122bbf80fa310188"
+      },
+      {
+        "sha": "9a82488b0e12a96564cae320812a3f12b11e4549",
+        "message": "docker: declare scipy dependency, add .dockerignore",
+        "date": "2026-11-18T03:23:09Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/9a82488b0e12a96564cae320812a3f12b11e4549"
+      },
+      {
+        "sha": "28ee7e9ae9a36ed0540848e14063b5f2910120ba",
+        "message": "docs: add README — quickstart, layout, verification semantics, honest limits",
+        "date": "2026-11-18T03:09:51Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/28ee7e9ae9a36ed0540848e14063b5f2910120ba"
+      },
+      {
+        "sha": "303bd1d23404185b31441661bd49c7602e17733e",
+        "message": "android: WMK Studio app — STAMP / SCAN / KEYS, fully offline",
+        "date": "2026-11-18T02:27:06Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/303bd1d23404185b31441661bd49c7602e17733e"
+      },
+      {
+        "sha": "401f5ac08273f51dccf5926c10770a753acb2ee0",
+        "message": "wm-algorithm: verifyWithPin — pinned-first with embedded-key fallback",
+        "date": "2026-11-18T02:26:26Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/401f5ac08273f51dccf5926c10770a753acb2ee0"
+      },
+      {
+        "sha": "e6a569df36f7ee940f365c434fad8d4b3e04d0e5",
+        "message": "core: handle 4-channel PNGs on OpenCV 5 (BGRA luma path)",
+        "date": "2026-11-18T01:32:43Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/e6a569df36f7ee940f365c434fad8d4b3e04d0e5"
+      },
+      {
+        "sha": "2f2f2811af596a8da819d12d9440ced485a1096d",
+        "message": "wm-algorithm: replace JCA with pure-Kotlin RFC 8032 Ed25519",
+        "date": "2026-11-18T01:32:31Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/2f2f2811af596a8da819d12d9440ced485a1096d"
+      },
+      {
+        "sha": "8e559853ff31bea5d15c7699ee004c0c1f052bde",
+        "message": "docs: measured robustness report (20 transforms, full battery)",
+        "date": "2026-11-17T05:20:55Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/8e559853ff31bea5d15c7699ee004c0c1f052bde"
+      },
+      {
+        "sha": "5312aa11e21e6341432c0c4ebf172336cd20ca7f",
+        "message": "Retune embed gates for the signed payload; temporal video decode",
+        "date": "2026-11-17T04:44:32Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/5312aa11e21e6341432c0c4ebf172336cd20ca7f"
+      },
+      {
+        "sha": "fc59120e723cef8361bd2facbb8d8251343b9760",
+        "message": "feat(android): Kotlin watermark engine with 80-test JVM suite and cross-language interop",
+        "date": "2026-11-17T01:24:43Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/fc59120e723cef8361bd2facbb8d8251343b9760"
+      },
+      {
+        "sha": "a0d13c0edfdf6b1617430af900d584c8ae53c45b",
+        "message": "fixtures + Android scaffolding",
+        "date": "2026-11-16T08:10:52Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/a0d13c0edfdf6b1617430af900d584c8ae53c45b"
+      },
+      {
+        "sha": "c6c85a429c3b34de3cf859e6285ae0054df6b50f",
+        "message": "chore: Docker image, robustness report generator, smoke test fix",
+        "date": "2026-11-16T07:26:35Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/c6c85a429c3b34de3cf859e6285ae0054df6b50f"
+      },
+      {
+        "sha": "89799a0ce8083695699d245c048ba0b34c962234",
+        "message": "test: integration suites and parametrized robustness battery",
+        "date": "2026-11-16T07:26:35Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/89799a0ce8083695699d245c048ba0b34c962234"
+      },
+      {
+        "sha": "acce0bcfa0ddd243d44c4b371998c63bf48a42f4",
+        "message": "feat(service): FastAPI endpoints, CLI, metrics and FFmpeg video pipeline",
+        "date": "2026-11-16T07:26:20Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/acce0bcfa0ddd243d44c4b371998c63bf48a42f4"
+      },
+      {
+        "sha": "2d624e263c3bda200eefe07d99bd25331730ce9e",
+        "message": "feat(core): payload wire format, ECC, signatures, DCT-QIM engine",
+        "date": "2026-11-16T05:57:52Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/2d624e263c3bda200eefe07d99bd25331730ce9e"
+      },
+      {
+        "sha": "7202f4ea0c22614f05484af56c3b25c654d9cdfe",
+        "message": "chore: initialize repository structure",
+        "date": "2026-11-16T03:22:32Z",
+        "author": "Watermark Dev",
+        "url": "https://github.com/proot411/wmk/commit/7202f4ea0c22614f05484af56c3b25c654d9cdfe"
+      }
+    ],
     "proot411-site": [
       {
         "sha": "43029f3c7cd0746ee1ae1e12162836a8e4dab479",
@@ -419,162 +589,6 @@
         "date": "2026-12-28T03:45:25Z",
         "author": "proot411",
         "url": "https://github.com/proot411/ObsRemote/commit/3c41652f895f3c59cfb1c0b06e18b03516a5fed6"
-      }
-    ],
-    "wmk": [
-      {
-        "sha": "ad80aeee26c4ac33411ec5efbdd781176fbb73ea",
-        "message": "web/api: batch cap 16 -> 64 + one-click Download all (ZIP)",
-        "date": "2026-12-24T05:12:28Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/ad80aeee26c4ac33411ec5efbdd781176fbb73ea"
-      },
-      {
-        "sha": "d9fe2d986a8d092b6d8ecdc4aa8efec0c09ba8b2",
-        "message": "api: batch encode — up to 16 images per request",
-        "date": "2026-12-23T07:01:11Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/d9fe2d986a8d092b6d8ecdc4aa8efec0c09ba8b2"
-      },
-      {
-        "sha": "2babfe4d561c0999f334a9fde2a19e4f03c1d3f8",
-        "message": "bench: 1393-test robustness & failure benchmark with full report",
-        "date": "2026-11-28T02:44:33Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/2babfe4d561c0999f334a9fde2a19e4f03c1d3f8"
-      },
-      {
-        "sha": "16164bb086c5870135b9ba218d0687877f75dca6",
-        "message": "web: encode/decode studio — interactive forms replace curl examples",
-        "date": "2026-11-18T09:04:43Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/16164bb086c5870135b9ba218d0687877f75dca6"
-      },
-      {
-        "sha": "f05db6ebb33a0042ca0125db63297ca24b2c3757",
-        "message": "web: WMK Studio index page — Android identity, phone + PC layouts",
-        "date": "2026-11-18T06:01:00Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/f05db6ebb33a0042ca0125db63297ca24b2c3757"
-      },
-      {
-        "sha": "1f82b137532e3dbb410c01ab0c87ec44e7f61bbf",
-        "message": "api: add service index at GET /",
-        "date": "2026-11-18T03:52:33Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/1f82b137532e3dbb410c01ab0c87ec44e7f61bbf"
-      },
-      {
-        "sha": "ed7cae5ea2174eed7d9f1b20122bbf80fa310188",
-        "message": "tests: regenerate robustness report from final full-suite run",
-        "date": "2026-11-18T03:47:23Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/ed7cae5ea2174eed7d9f1b20122bbf80fa310188"
-      },
-      {
-        "sha": "9a82488b0e12a96564cae320812a3f12b11e4549",
-        "message": "docker: declare scipy dependency, add .dockerignore",
-        "date": "2026-11-18T03:23:09Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/9a82488b0e12a96564cae320812a3f12b11e4549"
-      },
-      {
-        "sha": "28ee7e9ae9a36ed0540848e14063b5f2910120ba",
-        "message": "docs: add README — quickstart, layout, verification semantics, honest limits",
-        "date": "2026-11-18T03:09:51Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/28ee7e9ae9a36ed0540848e14063b5f2910120ba"
-      },
-      {
-        "sha": "303bd1d23404185b31441661bd49c7602e17733e",
-        "message": "android: WMK Studio app — STAMP / SCAN / KEYS, fully offline",
-        "date": "2026-11-18T02:27:06Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/303bd1d23404185b31441661bd49c7602e17733e"
-      },
-      {
-        "sha": "401f5ac08273f51dccf5926c10770a753acb2ee0",
-        "message": "wm-algorithm: verifyWithPin — pinned-first with embedded-key fallback",
-        "date": "2026-11-18T02:26:26Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/401f5ac08273f51dccf5926c10770a753acb2ee0"
-      },
-      {
-        "sha": "e6a569df36f7ee940f365c434fad8d4b3e04d0e5",
-        "message": "core: handle 4-channel PNGs on OpenCV 5 (BGRA luma path)",
-        "date": "2026-11-18T01:32:43Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/e6a569df36f7ee940f365c434fad8d4b3e04d0e5"
-      },
-      {
-        "sha": "2f2f2811af596a8da819d12d9440ced485a1096d",
-        "message": "wm-algorithm: replace JCA with pure-Kotlin RFC 8032 Ed25519",
-        "date": "2026-11-18T01:32:31Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/2f2f2811af596a8da819d12d9440ced485a1096d"
-      },
-      {
-        "sha": "8e559853ff31bea5d15c7699ee004c0c1f052bde",
-        "message": "docs: measured robustness report (20 transforms, full battery)",
-        "date": "2026-11-17T05:20:55Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/8e559853ff31bea5d15c7699ee004c0c1f052bde"
-      },
-      {
-        "sha": "5312aa11e21e6341432c0c4ebf172336cd20ca7f",
-        "message": "Retune embed gates for the signed payload; temporal video decode",
-        "date": "2026-11-17T04:44:32Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/5312aa11e21e6341432c0c4ebf172336cd20ca7f"
-      },
-      {
-        "sha": "fc59120e723cef8361bd2facbb8d8251343b9760",
-        "message": "feat(android): Kotlin watermark engine with 80-test JVM suite and cross-language interop",
-        "date": "2026-11-17T01:24:43Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/fc59120e723cef8361bd2facbb8d8251343b9760"
-      },
-      {
-        "sha": "a0d13c0edfdf6b1617430af900d584c8ae53c45b",
-        "message": "fixtures + Android scaffolding",
-        "date": "2026-11-16T08:10:52Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/a0d13c0edfdf6b1617430af900d584c8ae53c45b"
-      },
-      {
-        "sha": "c6c85a429c3b34de3cf859e6285ae0054df6b50f",
-        "message": "chore: Docker image, robustness report generator, smoke test fix",
-        "date": "2026-11-16T07:26:35Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/c6c85a429c3b34de3cf859e6285ae0054df6b50f"
-      },
-      {
-        "sha": "89799a0ce8083695699d245c048ba0b34c962234",
-        "message": "test: integration suites and parametrized robustness battery",
-        "date": "2026-11-16T07:26:35Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/89799a0ce8083695699d245c048ba0b34c962234"
-      },
-      {
-        "sha": "acce0bcfa0ddd243d44c4b371998c63bf48a42f4",
-        "message": "feat(service): FastAPI endpoints, CLI, metrics and FFmpeg video pipeline",
-        "date": "2026-11-16T07:26:20Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/acce0bcfa0ddd243d44c4b371998c63bf48a42f4"
-      },
-      {
-        "sha": "2d624e263c3bda200eefe07d99bd25331730ce9e",
-        "message": "feat(core): payload wire format, ECC, signatures, DCT-QIM engine",
-        "date": "2026-11-16T05:57:52Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/2d624e263c3bda200eefe07d99bd25331730ce9e"
-      },
-      {
-        "sha": "7202f4ea0c22614f05484af56c3b25c654d9cdfe",
-        "message": "chore: initialize repository structure",
-        "date": "2026-11-16T03:22:32Z",
-        "author": "Watermark Dev",
-        "url": "https://github.com/proot411/wmk/commit/7202f4ea0c22614f05484af56c3b25c654d9cdfe"
       }
     ],
     "sticker-vault": [
